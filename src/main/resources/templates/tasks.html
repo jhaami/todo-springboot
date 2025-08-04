@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Todo Application</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+<div class="w-full max-w-md p-6 bg-white rounded-2xl shadow-xl">
+
+    <h1 class="text-3xl font-bold text-center text-blue-600 mb-6">Todo Application</h1>
+
+    <!-- Add Task Form -->
+    <form action="/" method="post" class="flex items-center gap-2 mb-6">
+        <input type="text" name="title" placeholder="Add a new task"
+               class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+               required>
+        <button type="submit"
+                class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">
+            Add
+        </button>
+    </form>
+
+    <!-- Task List -->
+    <div class="space-y-4">
+        <th:block th:each="task : ${tasks}">
+            <div class="flex items-center justify-between bg-gray-50 px-4 py-3 rounded-md shadow-sm">
+                <span th:classappend="${task.completed} ? 'line-through text-gray-400' : 'text-gray-800'"
+                      class="text-base font-medium"
+                      th:text="${task.title}">Sample Task</span>
+
+                <div class="flex gap-2">
+                    <a th:href="@{/{id}/toggle(id=${task.id})}"
+                       class="text-sm text-green-600 hover:underline">Toggle</a>
+                    <a th:href="@{/{id}/delete(id=${task.id})}"
+                       class="text-sm text-red-600 hover:underline">Delete</a>
+                </div>
+            </div>
+        </th:block>
+    </div>
+
+</div>
+</body>
+</html>
